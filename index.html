@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyectos y presupuestos de la Carrera de Desarrollo de Software</title>
+
+    <meta property="og:title" content="Proyectos y Presupuestos - Desarrollo de Software">
+    <meta property="og:description" content="Gestión y presupuestos de proyectos tecnológicos.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://via.placeholder.com/300x200.png?text=Software+2026">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background: #eef2f7;
+            color: #1f2937;
+        }
+
+        header {
+            background: #111827;
+            color: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        header h1 {
+            font-size: 20px;
+        }
+
+        nav button {
+            background: none;
+            border: none;
+            color: white;
+            margin-left: 15px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav button:hover {
+            color: #60a5fa;
+        }
+
+        .section {
+            padding: 50px 8%;
+            display: none;
+            animation: fade 0.4s ease-in-out;
+        }
+
+        .active {
+            display: block;
+        }
+
+        @keyframes fade {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            border-left: 4px solid #2563eb;
+            padding-left: 10px;
+        }
+
+        h3 {
+            margin-top: 15px;
+            margin-bottom: 10px;
+            color: #2563eb;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th,
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        th {
+            background: #2563eb;
+            color: white;
+            text-align: left;
+        }
+
+        input {
+            padding: 8px;
+            width: 150px;
+            margin-right: 10px;
+        }
+
+        button.calc {
+            padding: 8px 15px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        button.calc:hover {
+            background: #1e40af;
+        }
+
+        .titulo-proyecto {
+            margin-top: 40px;
+            padding: 20px;
+            background: #fff;
+            border-radius: 10px;
+            border-bottom: 4px solid #2563eb;
+        }
+
+        .pro-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+            margin-bottom: 40px;
+        }
+
+        .pro-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .pro-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .nivel-card {
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .nivel-card:hover {
+            border: 2px solid #60a5fa;
+        }
+
+        .click-indicador {
+            color: #2563eb;
+            font-size: 14px;
+            font-weight: bold;
+            margin-top: 15px;
+            display: inline-block;
+        }
+
+        .pro-content {
+            padding: 20px;
+            flex-grow: 1;
+        }
+
+        .pro-content ul,
+        .card ul.lista-niveles {
+            margin-left: 20px;
+            margin-bottom: 15px;
+            margin-top: 10px;
+        }
+
+        .badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: #2563eb;
+            color: white;
+            padding: 5px 12px;
+            font-size: 12px;
+            border-radius: 20px;
+            z-index: 1;
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.6s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        footer {
+            background: #111827;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        hr {
+            margin: 15px 0;
+            border: 0;
+            border-top: 1px solid #eee;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Proyectos y presupuestos de Desarrollo de Software</h1>
+        <nav>
+            <button onclick="mostrar('inicio')">Inicio</button>
+            <button onclick="mostrar('costos')">Costos</button>
+            <button onclick="mostrar('tiempos')">Tiempos</button>
+            <button onclick="mostrar('recursos')">Recursos</button>
+            <button onclick="mostrar('infomatrix')">Infomatrix</button>
+            <button onclick="mostrar('exposoftware')">ExpoSoftware</button>
+            <button onclick="compartirPagina()">Compartir</button>
+            <button onclick="compartirWhatsApp()">WhatsApp</button>
+        </nav>
+    </header>
+
+    <section id="inicio" class="section active">
+        <h2>Sistema Básico</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>Arquitectura del Sistema</h3>
+                <p>Frontend + Backend + Base de Datos + Seguridad</p>
+            </div>
+            <div class="card">
+                <h3>Base de Datos</h3>
+                <p>MySQL, PostgreSQL, SQL Server</p>
+            </div>
+            <div class="card">
+                <h3>Herramientas</h3>
+                <p>VS Code, Git, Excel, Hosting</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="costos" class="section">
+        <h2>Costos y Mano de Obra</h2>
+        <h3>Calcular Valor del Proyecto</h3>
+        <input type="number" id="horas" placeholder="Horas estimadas">
+        <input type="number" id="valorHora" placeholder="Valor por hora">
+        <button class="calc" onclick="calcular()">Calcular</button>
+        <button class="calc" onclick="descargarExcel()">Descargar Excel</button>
+        <p id="resultado" style="margin-top:15px;font-weight:bold;"></p>
+    </section>
+
+    <section id="tiempos" class="section">
+        <h2>Tiempo de Desarrollo</h2>
+        <table>
+            <tr>
+                <th>Fase</th>
+                <th>Duración</th>
+            </tr>
+            <tr>
+                <td>Análisis</td>
+                <td>1 semana</td>
+            </tr>
+            <tr>
+                <td>Diseño</td>
+                <td>1-2 semanas</td>
+            </tr>
+            <tr>
+                <td>Programación</td>
+                <td>2-4 semanas</td>
+            </tr>
+            <tr>
+                <td>Pruebas</td>
+                <td>1 semana</td>
+            </tr>
+        </table>
+    </section>
+
+    <section id="recursos" class="section">
+        <h2>Materiales y Equipos</h2>
+        <div class="card">
+            <ul>
+                <li>Computadora de alto rendimiento</li>
+                <li>Internet estable</li>
+                <li>Servidor / Hosting</li>
+                <li>Lenguajes y Frameworks</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="infomatrix" class="section">
+        <h2>Infomatrix - Proyectos Tecnológicos</h2>
+
+        <div class="titulo-proyecto">
+            <h3>CashVoz</h3>
+            <p><strong>Integrantes:</strong> Diana Alomoto - Dexy Alcivar</p>
+            <p><strong>Categoría:</strong> Innovación Tecnológica e Inclusión Social</p>
+        </div>
+
+        <div class="pro-grid fade-in">
+            <div class="pro-card">
+                <span class="badge">Resumen</span>
+                <div class="pro-content">
+                    <h3>Descripción General</h3>
+                    <p><strong>CashVoz</strong> es un sistema inteligente basado en visión artificial diseñado para
+                        ayudar a personas con discapacidad visual en la identificación de billetes ecuatorianos de forma
+                        rápida y segura.</p>
+                </div>
+            </div>
+
+            <div class="pro-card">
+                <span class="badge">Problemática</span>
+                <div class="pro-content">
+                    <h3>Problema que Resuelve</h3>
+                    <p>Las personas con discapacidad visual enfrentan dificultades al identificar billetes físicos,
+                        generando errores o dependencia de terceros. CashVoz brinda independencia y seguridad.</p>
+                </div>
+            </div>
+
+            <div class="pro-card">
+                <span class="badge">Tecnología</span>
+                <div class="pro-content">
+                    <h3>Lenguajes y Herramientas</h3>
+                    <p><strong>Lenguaje:</strong> Python | <strong>Entorno:</strong> VS Code |
+                        <strong>Librerías:</strong> OpenCV | <strong>Síntesis:</strong> Motor TTS
+                    </p>
+                </div>
+            </div>
+
+            <div class="pro-card">
+                <span class="badge">Cronograma</span>
+                <div class="pro-content">
+                    <h3>Horario de Desarrollo</h3>
+                    <p>La gestión del tiempo y desarrollo del sistema de visión artificial se organizó bajo el siguiente
+                        esquema:</p>
+                    <br>
+                    <p>• <strong>Jornada Principal:</strong> Trabajo constante en horario de <strong>14:00 PM a 18:00
+                            PM</strong>, enfocados en la programación del algoritmo (Python) y el entrenamiento de
+                        reconocimiento de imágenes.</p>
+                    <p>• <strong>Jornada de Pruebas:</strong> Todos los <strong>martes de 08:30 AM a 10:20 AM</strong>.
+                        Este bloque se dedicó a realizar pruebas de cámara en tiempo real, calibración de luz y ajustes
+                        del motor de voz (TTS).</p>
+                </div>
+            </div>
+
+            <div class="pro-card">
+                <span class="badge">Estrategia</span>
+                <div class="pro-content">
+                    <h3>Fusión de Roles Profesionales</h3>
+                    <p>Para este prototipo, se fusionan los roles. El estudiante de desarrollo asume la
+                        <strong>programación del algoritmo (Python)</strong> y también la <strong>integración del
+                            hardware (Cámara/TTS)</strong>, evitando contratar a dos ingenieros distintos y bajando el
+                        costo de mano de obra a un solo valor integral de $600.
+                    </p>
+                </div>
+            </div>
+
+            <div class="pro-card">
+                <span class="badge">Presupuesto</span>
+                <div class="pro-content">
+                    <h3>Presupuesto Optimizado</h3>
+                    <p>Mano de Obra Integral (Desarrollo + Integración): $600</p>
+                    <p>Testing y Pruebas Piloto: $150</p>
+                    <p>Equipos (Laptop HP EliteBook y Cámara HD): $350</p>
+                    <hr>
+                    <p><strong>Total Proyecto: $1,100</strong></p>
+                    <button class="calc" onclick="descargarCashVoz()">Descargar Excel</button>
+                </div>
+            </div>
+
+            <div class="pro-card">
+                <span class="badge">Resultados</span>
+                <div class="pro-content">
+                    <h3>Impacto y Precisión</h3>
+                    <p>95% de precisión. El 5% de error se debe a iluminación baja o billetes doblados. Sistema
+                        funcional y escalable.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="titulo-proyecto">
+            <h3>Penitencia en el Centro</h3>
+            <p><strong>Integrantes:</strong> Michael Rodriguez - Jair Burga - Anthony Chiriboga</p>
+            <p><strong>Categoría:</strong> Desarrollo de Videojuegos y Simulación 3D</p>
+        </div>
+
+        <div class="pro-grid fade-in">
+            <div class="pro-card">
+                <span class="badge">Resumen</span>
+                <div class="pro-content">
+                    <h3>Descripción del Proyecto</h3>
+                    <p>Videojuego 3D que combina narrativa interactiva y exploración. El jugador enfrenta desafíos en un
+                        entorno de tensión y misterio.</p>
+                </div>
+            </div>
+
+            <div class="pro-card">
+                <span class="badge">Objetivos</span>
+                <div class="pro-content">
+                    <h3>Objetivos del Proyecto</h3>
+                    <p>Desarrollar un juego funcional aplicando C# en Unity, modelado en Blender y efectos de sonido
+                        inmersivos.</p>
+                </div>
+            </div>
+
+            <div class="pro-card">
+                <span class="badge">Programación</span>
+                <div class="pro-content">
+                    <h3>Stack Técnico</h3>
+                    <p><strong>Lenguaje:</strong> C# | <strong>Motor:</strong> Unity | <strong>3D:</strong> Blender |
+                        <strong>Audio:</strong> Reaper & Audacity
+                    </p>
+                </div>
+            </div>
+
+            <div class="pro-card">
+                <span class="badge">Cronograma</span>
+                <div class="pro-content">
+                    <h3>Horario de Desarrollo</h3>
+                    <p>La gestión del tiempo se dividió en dos fases estratégicas para asegurar la entrega del
+                        prototipo:</p>
+                    <br>
+                    <p>• <strong>Fase Inicial (Desde el 1 de febrero):</strong> Jornadas de trabajo de <strong>12:00 AM
+                            a 15:00 PM</strong>. Esta etapa se enfocó en la estructuración, el diseño 3D, y la
+                        programación de las mecánicas base (movimiento, interacciones).</p>
+                    <p>• <strong>Fase Final (Últimas 2 semanas):</strong> Jornadas intensivas desde las <strong>08:30 AM
+                            hasta las 18:00 PM</strong>. Este tiempo se dedicó al ensamblaje final, integración de
+                        audio, corrección de errores (bugs) y pulido de la experiencia del jugador.</p>
+                </div>
+            </div>
+
+            <div class="pro-card">
+                <span class="badge">Estrategia</span>
+                <div class="pro-content">
+                    <h3>Fusión de Roles Profesionales</h3>
+                    <p>Como estudiantes de Desarrollo de Software, el equipo ejecuta tanto la <strong>programación del
+                            motor</strong> como el <strong>diseño y modelado 3D</strong>.</p>
+                    <p>En lugar de contratar profesionales por separado, un <strong>Desarrollador Integral</strong>
+                        asume ambas funciones, reduciendo significativamente la inversión.</p>
+                </div>
+            </div>
+
+            <div class="pro-card">
+                <span class="badge">Presupuesto</span>
+                <div class="pro-content">
+                    <h3>Presupuesto Optimizado</h3>
+                    <p><strong>1. Mano de Obra </strong></p>
+                    <p>Desarrollador Integral (Programación + Diseño 3D): $1,200</p>
+                    <p><small style="color: #6b7280;">*Un solo sueldo global gracias a las habilidades integrales del
+                            tecnólogo.</small></p>
+                    <br>
+                    <p><strong>2. Otros Costos Operativos</strong></p>
+                    <p>Diseño de Audio y SFX: $200</p>
+                    <p>Equipos (Computador Todo en Uno Lab 004_02 con procesador Ryzen 5 4500u) y Licencias: $250</p>
+                    <hr>
+                    <p><strong>Total General: $1,650</strong></p>
+                    <button class="calc" onclick="descargarPenitencia()">Descargar Excel</button>
+                </div>
+            </div>
+
+            <div class="pro-card">
+                <span class="badge">Funcionamiento</span>
+                <div class="pro-content">
+                    <h3>Mecánicas y Resultados</h3>
+                    <p>Juego funcional con integración correcta de modelos 3D y físicas. Experiencia inmersiva lograda
+                        mediante movimiento 1ra persona, interacción con objetos y eventos por proximidad.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="titulo-proyecto">
+            <h3>SAFE EC</h3>
+            <p><strong>Integrantes:</strong> Joseph Guaman - Anderson Masias - Jonathan Ramirez</p>
+            <p><strong>Categoría:</strong> Tecnología y Bienestar Social</p>
+        </div>
+
+        <div class="pro-grid fade-in">
+            <div class="pro-card">
+                <span class="badge">Resumen</span>
+                <div class="pro-content">
+                    <h3>Descripción General</h3>
+                    <p>SAFE EC es una página web orientada al apoyo emocional, enfocada en la prevención y
+                        acompañamiento en casos de depresión.</p>
+                </div>
+            </div>
+
+            <div class="pro-card">
+                <span class="badge">Problemática</span>
+                <div class="pro-content">
+                    <h3>Problema que Resuelve</h3>
+                    <p>Muchas personas enfrentan depresión sin acceso inmediato a orientación profesional. Proporciona
+                        un entorno digital confiable con información validada.</p>
+                </div>
+            </div>
+
+            <div class="pro-card">
+                <span class="badge">Tecnología</span>
+                <div class="pro-content">
+                    <h3>Lenguajes y Herramientas</h3>
+                    <p><strong>Frontend:</strong> HTML, CSS, JavaScript | <strong>Backend:</strong> PHP / Node.js |
+                        <strong>DB:</strong> MySQL
+                    </p>
+                </div>
+            </div>
+
+            <div class="pro-card">
+                <span class="badge">Estrategia</span>
+                <div class="pro-content">
+                    <h3>Fusión de Roles Profesionales</h3>
+                    <p>El equipo abarca el desarrollo completo aplicando un perfil <strong>Full Stack</strong>. El mismo
+                        profesional capacitado desarrolla tanto el <strong>Frontend (diseño visual)</strong> como el
+                        <strong>Backend (base de datos)</strong>.
+                    </p>
+                    <p>Esto evita pagar dos sueldos distintos (Frontend + Backend) y reduce el costo de mano de obra a
+                        un solo rubro consolidado.</p>
+                </div>
+            </div>
+
+            <div class="pro-card">
+                <span class="badge">Cronograma</span>
+                <div class="pro-content">
+                    <h3>Horario de Desarrollo</h3>
+                    <p>El proyecto inició el 16 de febrero, con una dedicación aproximada de cuatro horas diarias,
+                        organizado bajo el siguiente esquema:</p>
+                    <br>
+                    <p>• <strong>Jornada Principal:</strong> Trabajo de avance constante en horario de <strong>09:00 AM
+                            a 13:00 PM</strong>.</p>
+                    <p>• <strong>Jornada Nocturna:</strong> Bloque de revisión en horario de <strong>20:00 PM a 21:00
+                            PM</strong>. Este tiempo se dedicó a realizar las correcciones de los detalles encontrados
+                        durante la mañana.</p>
+                </div>
+            </div>
+
+            <div class="pro-card">
+                <span class="badge">Presupuesto</span>
+                <div class="pro-content">
+                    <h3>Presupuesto Optimizado</h3>
+                    <p>Desarrollador Full Stack (Front + Back): $1,000</p>
+                    <p>Hosting, Dominio y DB: $130</p>
+                    <p><strong>Equipos:</strong> Laptop Lenovo AMD Ryzen 7000 (NVIDIA RTX 3080): $1,500</p>
+                    <p>Imprevistos (10%): $263</p>
+                    <hr>
+                    <p><strong>Total Estimado: $2,893</strong></p>
+                    <button class="calc" onclick="descargarSafeEC()">Descargar Excel</button>
+                </div>
+            </div>
+
+            <div class="pro-card">
+                <span class="badge">Impacto</span>
+                <div class="pro-content">
+                    <h3>Impacto Social Esperado</h3>
+                    <p>✔ Promoción de la salud mental | ✔ Acceso gratuito a información confiable</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="titulo-proyecto">
+            <h3>Sombras del Silencio - El Rescate</h3>
+            <p><strong>Integrantes:</strong> Alex Yar - Sander Ichau</p>
+            <p><strong>Categoría:</strong> Desarrollo de Videojuegos y Simulación 3D</p>
+        </div>
+
+        <div class="pro-grid fade-in">
+            <div class="pro-card">
+                <span class="badge">Resumen</span>
+                <div class="pro-content">
+                    <h3>Descripción General</h3>
+                    <p>Videojuego de sigilo táctico y supervivencia psicológica. Un ciudadano común debe usar su ingenio
+                        y las sombras para sobrevivir en un mundo criminal.</p>
+                </div>
+            </div>
+
+            <div class="pro-card">
+                <span class="badge">Tecnología</span>
+                <div class="pro-content">
+                    <h3>Motor y Herramientas</h3>
+                    <p><strong>Motor:</strong> Unreal Engine 5 | <strong>Prog:</strong> Blueprints y C++ |
+                        <strong>3D:</strong> Blender
+                    </p>
+                </div>
+            </div>
+
+            <div class="pro-card">
+                <span class="badge">Reto Técnico</span>
+                <div class="pro-content">
+                    <h3>Dificultad de Desarrollo</h3>
+                    <p>Nivel Alto: Requiere programar IA enemiga, conos de visión, y un sistema de iluminación dinámica.
+                    </p>
+                </div>
+            </div>
+
+            <div class="pro-card">
+                <span class="badge">Estrategia</span>
+                <div class="pro-content">
+                    <h3>Fusión de Roles Profesionales</h3>
+                    <p>Dado que Unreal Engine es complejo, se fusiona el perfil del "Level Designer" con el del
+                        "Animador 3D". Un <strong>Generalista de Unreal</strong> se encarga de programar los Blueprints
+                        y al mismo tiempo texturizar el entorno.</p>
+                    <p>Se unifica un sueldo técnico global, abaratando el costo del prototipo sin perder la alta calidad
+                        visual.</p>
+                </div>
+            </div>
+
+            <div class="pro-card">
+                <span class="badge">Presupuesto</span>
+                <div class="pro-content">
+                    <h3>Presupuesto Optimizado</h3>
+                    <p>Desarrollador Generalista Unreal (Lógica + Level Design): $1,200</p>
+                    <p>Assets 3D y Licencias Audio: $250</p>
+                    <p><strong>Equipos:</strong> Computador Todo en Uno Lab 004 (Ryzen 5) y Laptop HP (Ryzen 7 5000
+                        Series): $1,600</p>
+                    <p>Costos Operativos e Imprevistos: $300</p>
+                    <hr>
+                    <p><strong>Total Estimado: $3,350</strong></p>
+                    <button class="calc" onclick="descargarSombras()">Descargar Excel</button>
+                </div>
+            </div>
+
+            <div class="pro-card">
+                <span class="badge">Cronograma</span>
+                <div class="pro-content">
+                    <h3>Horario de Desarrollo</h3>
+                    <p>El proyecto pasó por una fase inicial de conceptualización antes de arrancar con la programación,
+                        organizado bajo el siguiente esquema:</p>
+                    <br>
+                    <p>• <strong>Fase de Ideación:</strong> Del 15 al 20 de Enero (aprox). Se definieron las bases y la
+                        idea principal del proyecto.</p>
+                    <p>• <strong>Inicio Oficial de Desarrollo:</strong> Lunes 16 de Febrero.</p>
+                    <p>• <strong>Jornada de Trabajo:</strong> Bloque vespertino/nocturno en horario de <strong>18:00 PM
+                            a 20:00 PM</strong> para el avance constante del sistema.</p>
+                </div>
+            </div>
+
+            <div class="pro-card">
+                <span class="badge">Narrativa</span>
+                <div class="pro-content">
+                    <h3>Enfoque y Problemática</h3>
+                    <p>Rompe con el cliché del "súper soldado" explorando las consecuencias morales de buscar justicia
+                        por mano propia.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="titulo-proyecto">
+            <h3>Dante VR - Defensa de Tesis</h3>
+            <p><strong>Integrantes:</strong> Anthony Virachucha, Fátima Jumbo, Fernando Guayllas</p>
+            <p><strong>Categoría:</strong> Realidad Virtual, Educación y Simulación Web</p>
+        </div>
+
+        <div class="pro-grid fade-in">
+            <div class="pro-card">
+                <span class="badge">Resumen</span>
+                <div class="pro-content">
+                    <h3>Descripción General</h3>
+                    <p>Simulador WebVR que recrea un auditorio universitario para que egresados practiquen su defensa de
+                        tesis frente a un tribunal virtual.</p>
+                </div>
+            </div>
+
+            <div class="pro-card">
+                <span class="badge">Problemática</span>
+                <div class="pro-content">
+                    <h3>Problema que Resuelve</h3>
+                    <p>Combate la glosofobia (miedo escénico) permitiendo a los estudiantes ensayar en un escenario de
+                        presión realista.</p>
+                </div>
+            </div>
+
+            <div class="pro-card">
+                <span class="badge">Tecnología</span>
+                <div class="pro-content">
+                    <h3>Herramientas</h3>
+                    <p>Visual Studio | Blender (Modelado de avatares) | WebXR / Three.js para correr en URL.</p>
+                </div>
+            </div>
+
+            <div class="pro-card">
+                <span class="badge">Estrategia</span>
+                <div class="pro-content">
+                    <h3>Fusión de Roles Profesionales</h3>
+                    <p>El tecnólogo asume el rol de <strong>Desarrollador WebXR Integral</strong>. En vez de separar la
+                        creación del servidor web, la interfaz UI y el modelado 3D, el estudiante fusiona estas
+                        capacidades.</p>
+                    <p>Esto permite cobrar un solo honorario especializado en lugar de tres técnicos distintos.</p>
+                </div>
+            </div>
+
+            <div class="pro-card">
+                <span class="badge">Presupuesto</span>
+                <div class="pro-content">
+                    <h3>Costos y Presupuesto</h3>
+
+                    <p><strong>1. Honorarios de Desarrollo (Referencia)</strong></p>
+                    <p>Programador WebVR (180h x $8.00) ........... $1,440</p>
+                    <p>Artista 3D en Blender (150h x $6.00) ........ $900</p>
+                    <p>Diseñador UI y Testing (100h x $5.00) ....... $500</p>
+
+                    <div
+                        style="background-color: #e0f2fe; border-left: 4px solid #2563eb; padding: 12px; margin: 15px 0; border-radius: 6px;">
+                        <p style="font-weight: bold; color: #1e40af; margin-bottom: 5px;">¿Entonces cuánto sería el
+                            valor real?</p>
+                        <p style="font-size: 13px; color: #1e3a8a;">Como el Tecnólogo en Desarrollo de Software está en
+                            la capacidad de ejecutar tanto la programación de código puro como el diseño 3D, se fusionan
+                            los roles. El costo real de mano de obra consolidado para este prototipo es de
+                            <strong>$1,200</strong>.
+                        </p>
+                    </div>
+
+                    <p><strong>2. Infraestructura Web (Simulador URL)</strong></p>
+                    <p>Servidor VPS optimizado y Dominio ....... $180</p>
+
+                    <br>
+                    <p><strong>3. Costos Indirectos</strong></p>
+                    <p>Imprevistos técnicos y depuración (10%) . $138</p>
+
+                    <br>
+                    <p><strong>4. Equipos y Accesorios</strong></p>
+                    <p>Laptop Dell Inspiron 3520 ..................................................... $840</p>
+                    <p>Gafas VR Meta Quest 3 ......................................................... $680</p>
+                    <p>Laptop Dell 15 DC15255 (Ryzen 5, 8GB RAM, 500GB, Win 11) .. $700</p>
+                    <p>Laptop Dell Inspiron 3493 (Intel Core i3 10ma Gen, Win 11) .... $260</p>
+                    <p>Accesorios (Audífonos, Controladores VR, Licencia) .............. $250</p>
+
+                    <hr style="margin: 15px 0; border: 0; border-top: 1px solid #eee;">
+                    <p style="font-size: 16px;"><strong>Costo Total Real: $4,248</strong> <span
+                            style="font-size:12px; color:#9ca3af; text-decoration:line-through;">(Antes $6,052)</span>
+                    </p>
+
+                    <button class="calc" onclick="descargarSimuladorVR()" style="margin-top: 10px;">Descargar
+                        Excel</button>
+                </div>
+            </div>
+
+            <div class="pro-card">
+                <span class="badge">Resultados</span>
+                <div class="pro-content">
+                    <h3>Impacto e Innovación</h3>
+                    <p>Democratiza la realidad virtual desde cualquier navegador, mejorando el índice de aprobación de
+                        defensas de grado.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="exposoftware" class="section">
+        <h2>ExpoSoftware - Presentación Empresarial</h2>
+
+        <div class="titulo-proyecto">
+            <h3>Escalamiento de Proyectos Tecnológicos</h3>
+            <p>Durante la ExpoSoftware los proyectos se presentan según su nivel de desarrollo y madurez tecnológica.
+                <strong>Haz clic en una tarjeta para abrir su pantalla de detalles.</strong>
+            </p>
+        </div>
+
+        <div class="pro-grid fade-in">
+            <div class="pro-card nivel-card" onclick="mostrar('nivel1')">
+                <span class="badge">Nivel 1</span>
+                <div class="pro-content">
+                    <h3>Prototipo Funcional</h3>
+                    <p>Se presenta la primera versión funcional del proyecto donde se demuestra la idea principal.</p>
+                    <span class="click-indicador">Abrir detalles ➔</span>
+                </div>
+            </div>
+
+            <div class="pro-card nivel-card" onclick="mostrar('nivel2')">
+                <span class="badge">Nivel 2</span>
+                <div class="pro-content">
+                    <h3>Producto Mejorado</h3>
+                    <p>El sistema incorpora mejoras en el diseño, optimización del código y mayor estabilidad.</p>
+                    <span class="click-indicador">Abrir detalles ➔</span>
+                </div>
+            </div>
+
+            <div class="pro-card nivel-card" onclick="mostrar('nivel3')">
+                <span class="badge">Nivel 3</span>
+                <div class="pro-content">
+                    <h3>Producto Comercial</h3>
+                    <p>El proyecto alcanza un nivel donde puede ser implementado en un entorno real.</p>
+                    <span class="click-indicador">Abrir detalles ➔</span>
+                </div>
+            </div>
+
+            <div class="pro-card nivel-card" onclick="mostrar('nivel4')">
+                <span class="badge">Nivel 4</span>
+                <div class="pro-content">
+                    <h3>Producto Empresarial</h3>
+                    <p>El proyecto se presenta como una solución tecnológica completa lista para el mercado.</p>
+                    <span class="click-indicador">Abrir detalles ➔</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="nivel1" class="section fade-in">
+        <button class="calc" onclick="mostrar('exposoftware')" style="margin-bottom: 20px;">← Volver a Niveles</button>
+        <h2>Nivel 1 - Prototipos Funcionales</h2>
+        <div class="card" style="margin-bottom: 40px;">
+            <p>Se presenta la primera versión funcional del proyecto donde se demuestra la idea principal y el
+                funcionamiento básico del sistema.</p>
+            <p style="margin-top: 15px;"><strong>Objetivo:</strong> Validar la idea tecnológica.</p>
+        </div>
+
+        <div class="titulo-proyecto">
+            <h3>IT Essentials: Soporte y Mantenimiento de Infraestructura</h3>
+            <p><strong>Integrantes:</strong>Gelen Fierro, Jhoel Ortega, Dilan Guerrero, Orlando Morillo, Leandro Hidalgo
+            </p>
+            <p><strong>Categoría:</strong> Soporte Técnico y Redes</p>
+        </div>
+
+        <div class="pro-grid fade-in">
+            <div class="pro-card">
+                <span class="badge">Resumen</span>
+                <div class="pro-content">
+                    <h3>Descripción General</h3>
+                    <p>Proyecto enfocado en la aplicación práctica de los fundamentos de Tecnologías de la Información.
+                        Abarca el ensamblaje, configuración y mantenimiento preventivo de hardware de computadoras y
+                        dispositivos móviles.</p>
+                </div>
+            </div>
+
+            <div class="pro-card">
+                <span class="badge">Resolución</span>
+                <div class="pro-content">
+                    <h3>Metodología Troubleshooting</h3>
+                    <p>Implementación del enfoque sistemático de 6 pasos para solucionar problemas informáticos, desde
+                        la identificación de fallas en el Sistema Operativo hasta la verificación y documentación final
+                        del equipo reparado.</p>
+                </div>
+            </div>
+
+            <div class="pro-card">
+                <span class="badge">Tecnología</span>
+                <div class="pro-content">
+                    <h3>Sistemas y Redes</h3>
+                    <p><strong>SO:</strong> Windows, Linux | <strong>Simulación:</strong> Cisco Packet Tracer
+                        (Topologías, Switches, Routers) | <strong>Seguridad:</strong> Configuración de Firewalls y
+                        protección contra Malware.</p>
+                </div>
+            </div>
+
+            <div class="pro-card">
+                <span class="badge">Presupuesto</span>
+                <div class="pro-content">
+                    <h3>Costos de Implementación</h3>
+                    <p>Kit de herramientas de PC y Redes: $120</p>
+                    <p>Equipos de prueba (Switch básico / Router): $150</p>
+                    <p>Mano de obra (Diagnóstico y Configuración): $300</p>
+                    <hr>
+                    <p><strong>Total Estimado: $570</strong></p>
+                    <button class="calc" onclick="descargarITEssentials()" style="margin-top:10px;">Descargar
+                        Excel</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="nivel2" class="section fade-in">
+        <button class="calc" onclick="mostrar('exposoftware')" style="margin-bottom: 20px;">← Volver a Niveles</button>
+        <h2>Nivel 2</h2>
+        <div class="card">
+            <p>El sistema incorpora mejoras en el diseño, optimización del código y mayor estabilidad en su
+                funcionamiento.</p>
+
+            <p style="margin-top: 15px;"><strong>Incluye:</strong></p>
+            <ul class="lista-niveles">
+                <li>Mejor diseño de interfaz</li>
+                <li>Optimización del rendimiento</li>
+                <li>Nuevas funcionalidades</li>
+            </ul>
+
+            <p><strong>Objetivo:</strong> Mejorar la experiencia del usuario.</p>
+        </div>
+    </section>
+
+    <section id="nivel3" class="section fade-in">
+        <button class="calc" onclick="mostrar('exposoftware')" style="margin-bottom: 20px;">← Volver a Niveles</button>
+        <h2>Nivel 3</h2>
+        <div class="card" style="margin-bottom: 40px;">
+            <p>El proyecto alcanza un nivel donde puede ser implementado en un entorno real como empresa, institución o
+                negocio.</p>
+
+            <p style="margin-top: 15px;"><strong>Incluye:</strong></p>
+            <ul class="lista-niveles">
+                <li>Base de datos estructurada</li>
+                <li>Sistema seguro</li>
+                <li>Implementación en servidor o hosting</li>
+            </ul>
+
+            <p><strong>Objetivo:</strong> Preparación para uso real.</p>
+        </div>
+
+        <div class="titulo-proyecto">
+            <h3>VitLINK / Vime - Ecosistema IoT de Seguridad Integral</h3>
+            <p><strong>Integrantes:</strong> Giuliana Segura - Alejandro Paz</p>
+            <p><strong>Categoría:</strong> Wearables, IoT y Computación en la Nube</p>
+        </div>
+
+        <div class="pro-grid fade-in">
+            <div class="pro-card">
+                <span class="badge">Resumen Comercial</span>
+                <div class="pro-content">
+                    <h3>Descripción General</h3>
+                    <p>Evolución comercial de la pulsera inteligente <strong>Vime</strong> para el monitoreo de adultos
+                        mayores. En este nivel, el dispositivo no solo envía alertas Bluetooth, sino que se sincroniza
+                        con una base de datos en la nube para registrar el historial cardíaco y emitir reportes médicos
+                        estructurados.</p>
+                </div>
+            </div>
+
+            <div class="pro-card">
+                <span class="badge">Problemática</span>
+                <div class="pro-content">
+                    <h3>Problema que Resuelve</h3>
+                    <p>Los retrasos en la atención ante caídas o problemas cardíacos pueden empeorar drásticamente la
+                        salud. Las soluciones comerciales actuales son de alto costo o inaccesibles, dejando a los
+                        adultos mayores vulnerables al estar solos.</p>
+                </div>
+            </div>
+
+            <div class="pro-card">
+                <span class="badge">Tecnología IoT</span>
+                <div class="pro-content">
+                    <h3>Hardware y Arquitectura Web</h3>
+                    <p><strong>Microcontrolador:</strong> ESP32 (Procesamiento y WiFi/BT) | <strong>Sensores:</strong>
+                        MPU-6050 (Acelerómetro) y MAX30102 (Ritmo Cardíaco) | <strong>Software:</strong> App
+                        desarrollada en MIT App Inventor / Wear OS integrada con Backend y Base de Datos
+                        (MySQL/Node.js).</p>
+                </div>
+            </div>
+
+            <div class="pro-card">
+                <span class="badge">Funcionamiento</span>
+                <div class="pro-content">
+                    <h3>Detección y Alertas Cloud</h3>
+                    <p>El sistema opera mediante umbrales automatizados: <br>
+                        • <strong>Caídas:</strong> Detección de aceleración brusca seguida de inactividad.<br>
+                        • <strong>Alerta cardíaca:</strong> Identificación de pulso anormal (ej. <50 o> 120
+                            ppm).<br>
+                            Al superarse el umbral, se envía una alerta SOS y las métricas se respaldan en un servidor
+                            para
+                            consulta familiar o médica.</p>
+                </div>
+            </div>
+
+            <div class="pro-card">
+                <span class="badge">Presupuesto</span>
+                <div class="pro-content">
+                    <h3>Presupuesto Optimizado (Nivel 3)</h3>
+                    <p><strong>Componentes de Hardware ($40 USD aprox):</strong> ESP32, MPU-6050, MAX30102, Batería,
+                        Módulo TP4056.</p>
+                    <p><strong>Diseño Industrial y Ensamblaje:</strong> Carcasa impresa en 3D (Resina) y
+                        miniaturización: $150</p>
+                    <p><strong>Mano de Obra IoT Integral:</strong> Programación C++, App Móvil y Backend: $1,000</p>
+                    <p><strong>Infraestructura:</strong> Hosting y Base de datos (1 año): $120</p>
+                    <hr>
+                    <p><strong>Total Estimado Comercial: $1,310</strong></p>
+                    <button class="calc" onclick="descargarVitLINK()">Descargar Excel</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="nivel4" class="section fade-in">
+        <button class="calc" onclick="mostrar('exposoftware')" style="margin-bottom: 20px;">← Volver a Niveles</button>
+        <h2>Nivel 4</h2>
+        <div class="card">
+            <p>El proyecto se presenta como una solución tecnológica completa lista para implementación en el sector
+                empresarial.</p>
+
+            <p style="margin-top: 15px;"><strong>Incluye:</strong></p>
+            <ul class="lista-niveles">
+                <li>Escalabilidad del sistema</li>
+                <li>Documentación técnica completa</li>
+                <li>Manual de usuario</li>
+                <li>Plan de mantenimiento</li>
+            </ul>
+
+            <p><strong>Objetivo:</strong> Implementación profesional en el mercado.</p>
+        </div>
+
+        <div class="titulo-proyecto">
+            <h3>NeuroLink - Control Cerebro Máquina</h3>
+            <p><strong>Autor:</strong> Alejandro Mateo Vaca Jaramillo</p>
+            <p><strong>Asesor:</strong> Mariela Condor</p>
+            <p><strong>Categoría:</strong> Robótica y Mecatrónica</p>
+        </div>
+
+        <div class="pro-grid fade-in">
+
+            <div class="pro-card">
+                <span class="badge">Resumen</span>
+                <div class="pro-content">
+                    <h3>Descripción General</h3>
+                    <p>
+                        <strong>NeuroLink</strong> propone el desarrollo de un sistema basado en interfaces
+                        cerebro–máquina (BCI) que permite controlar dispositivos robóticos mediante
+                        señales cerebrales del usuario.
+                    </p>
+                </div>
+            </div>
+
+            <div class="pro-card">
+                <span class="badge">Problemática</span>
+                <div class="pro-content">
+                    <h3>Problema que Resuelve</h3>
+                    <p>
+                        Las tecnologías actuales de control cerebral suelen estar limitadas a aplicaciones
+                        específicas. NeuroLink busca crear una plataforma adaptable capaz de controlar
+                        robots, prótesis, vehículos a control remoto y otros sistemas electromecánicos.
+                    </p>
+                </div>
+            </div>
+
+            <div class="pro-card">
+                <span class="badge">Tecnología</span>
+                <div class="pro-content">
+                    <h3>Hardware y Software</h3>
+                    <p>
+                        <strong>Hardware BCI:</strong> OpenBCI<br>
+                        <strong>Microcontroladores:</strong> Arduino<br>
+                        <strong>Procesamiento:</strong> Software de análisis de señales bioeléctricas<br>
+                        <strong>Aplicación:</strong> Control de sistemas robóticos
+                    </p>
+                </div>
+            </div>
+
+            <div class="pro-card">
+                <span class="badge">Funcionamiento</span>
+                <div class="pro-content">
+                    <h3>Arquitectura del Sistema</h3>
+                    <p>
+                        El sistema capta señales cerebrales mediante sensores BCI.
+                        Estas señales se procesan con algoritmos de análisis y se
+                        convierten en comandos enviados a un microcontrolador
+                        Arduino que ejecuta acciones en los dispositivos robóticos.
+                    </p>
+                </div>
+            </div>
+
+            <div class="pro-card">
+                <span class="badge">Presupuesto</span>
+                <div class="pro-content">
+                    <h3>Costos de Implementación</h3>
+                    <p>Kit OpenBCI: $800</p>
+                    <p>Arduino y módulos electrónicos: $150</p>
+                    <p>Software y procesamiento de señales: $400</p>
+                    <p>Equipos de desarrollo y pruebas: $650</p>
+                    <hr>
+                    <p><strong>Total Estimado: $2,000</strong></p>
+                    <button class="calc" onclick="descargarNeuroLink()" style="margin-top:10px;">Descargar
+                        Excel</button>
+                </div>
+            </div>
+
+            <div class="pro-card">
+                <span class="badge">Impacto</span>
+                <div class="pro-content">
+                    <h3>Innovación Tecnológica</h3>
+                    <p>
+                        ✔ Control cerebro-máquina<br>
+                        ✔ Plataforma adaptable para múltiples robots<br>
+                        ✔ Tecnología basada en hardware abierto
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        © 2026 Plataforma Empresarial de Gestión de Desarrollo
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+    <script>
+        function mostrar(seccion) {
+            document.querySelectorAll(".section").forEach(sec => sec.classList.remove("active"));
+            document.getElementById(seccion).classList.add("active");
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function calcular() {
+            let horas = document.getElementById("horas").value;
+            let valor = document.getElementById("valorHora").value;
+            document.getElementById("resultado").innerText = "Costo Total: $" + (horas * valor);
+        }
+
+        function descargarExcel() {
+            let datos = [["Detalle", "Valor"], ["Horas", document.getElementById("horas").value], ["Costo", document.getElementById("resultado").innerText]];
+            let ws = XLSX.utils.aoa_to_sheet(datos);
+            let wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, "Presupuesto");
+            XLSX.writeFile(wb, "Presupuesto_General.xlsx");
+        }
+
+        function descargarCashVoz() {
+            let datos = [
+                ["PROYECTO", "CASHVOZ"],
+                ["Mano de Obra Integral", 600],
+                ["Testing", 150],
+                ["Equipos y Camara", 250],
+                ["TOTAL", 1000]
+            ];
+            let ws = XLSX.utils.aoa_to_sheet(datos);
+            let wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, "CashVoz");
+            XLSX.writeFile(wb, "Presupuesto_CashVoz.xlsx");
+        }
+
+        function descargarPenitencia() {
+            let datos = [
+                ["PROYECTO", "PENITENCIA EN EL CENTRO"],
+                ["Desarrollador Integral (Prog + 3D)", 1200],
+                ["Audio y Efectos", 200],
+                ["Equipos y Licencias", 250],
+                ["TOTAL", 1650]
+            ];
+            let ws = XLSX.utils.aoa_to_sheet(datos);
+            let wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, "Penitencia");
+            XLSX.writeFile(wb, "Presupuesto_Penitencia.xlsx");
+        }
+
+        function descargarSafeEC() {
+            let datos = [
+                ["SAFE EC - PRESUPUESTO OPTIMIZADO"],
+                ["Desarrollador Full Stack (Front + Back)", 1000],
+                ["Validación de Contenido", 200],
+                ["Hosting y DB", 130],
+                ["Imprevistos", 133],
+                ["TOTAL ESTIMADO", 1463]
+            ];
+            let ws = XLSX.utils.aoa_to_sheet(datos);
+            let wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, "SafeEC");
+            XLSX.writeFile(wb, "Presupuesto_SafeEC.xlsx");
+        }
+
+        function descargarSombras() {
+            let datos = [
+                ["SOMBRAS DEL SILENCIO - PRESUPUESTO OPTIMIZADO"],
+                ["Desarrollador Generalista Unreal", 1800],
+                ["Assets 3D y Licencias Audio", 250],
+                ["Costos Operativos", 300],
+                ["TOTAL ESTIMADO", 2350]
+            ];
+            let ws = XLSX.utils.aoa_to_sheet(datos);
+            let wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, "SombrasSilencio");
+            XLSX.writeFile(wb, "Presupuesto_Sombras.xlsx");
+        }
+
+        function descargarSimuladorVR() {
+            let datos = [
+                ["SIMULADOR VR (DEFENSA TESIS) - PRESUPUESTO OPTIMIZADO"],
+                ["Desarrollador WebXR Integral", 1500],
+                ["Artista 3D (Blender)", 500],
+                ["Servidor VPS y Dominio", 180],
+                ["TOTAL ESTIMADO", 2180]
+            ];
+            let ws = XLSX.utils.aoa_to_sheet(datos);
+            let wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, "SimuladorVR");
+            XLSX.writeFile(wb, "Presupuesto_SimuladorVR.xlsx");
+        }
+
+        function descargarVitLINK() {
+            let datos = [
+                ["VITLINK / VIME (NIVEL 3) - ECOSISTEMA IOT"],
+                ["Mano de Obra IoT Integral (C++, App, Backend)", 1000],
+                ["Componentes Hardware (ESP32, Sensores, Batería)", 40],
+                ["Diseño Industrial y Carcasa 3D", 150],
+                ["Servidor y Base de Datos (1 Año)", 120],
+                ["TOTAL ESTIMADO", 1310]
+            ];
+            let ws = XLSX.utils.aoa_to_sheet(datos);
+            let wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, "VitLINK_Nivel3");
+            XLSX.writeFile(wb, "Presupuesto_VitLINK_N3.xlsx");
+        }
+
+        function descargarITEssentials() {
+            let datos = [
+                ["PROYECTO", "IT ESSENTIALS"],
+                ["Kit de herramientas de PC y Redes", 120],
+                ["Equipos de prueba", 150],
+                ["Mano de obra", 300],
+                ["TOTAL ESTIMADO", 570]
+            ];
+            let ws = XLSX.utils.aoa_to_sheet(datos);
+            let wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, "ITEssentials");
+            XLSX.writeFile(wb, "Presupuesto_ITEssentials.xlsx");
+        }
+
+        function descargarNeuroLink() {
+            let datos = [
+                ["PROYECTO", "NEUROLINK - CONTROL CEREBRO MÁQUINA"],
+                ["Kit OpenBCI", 800],
+                ["Arduino y módulos electrónicos", 150],
+                ["Software y procesamiento de señales", 400],
+                ["Equipos de desarrollo y pruebas", 650],
+                ["TOTAL ESTIMADO", 2000]
+            ];
+            let ws = XLSX.utils.aoa_to_sheet(datos);
+            let wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, "NeuroLink");
+            XLSX.writeFile(wb, "Presupuesto_NeuroLink.xlsx");
+        }
+
+        // AGREGADO: Funciones optimizadas para compartir en celular
+        function compartirPagina() {
+            const urlActual = window.location.href;
+            const shareData = {
+                title: 'Proyectos de Desarrollo de Software',
+                text: 'Revisa estos proyectos y presupuestos interesantes:',
+                url: urlActual
+            };
+
+            if (navigator.share) {
+                navigator.share(shareData)
+                    .then(() => console.log('Compartido con éxito'))
+                    .catch((err) => console.log('Error compartiendo: ' + err));
+            } else {
+                navigator.clipboard.writeText(urlActual).then(() => {
+                    alert("Enlace copiado al portapapeles. ¡Pégalo en tu celular!");
+                });
+            }
+        }
+
+        function compartirWhatsApp() {
+            const urlActual = window.location.href;
+            const mensaje = encodeURIComponent("¡Hola! Revisa los proyectos y presupuestos de Desarrollo de Software aquí: ") + urlActual;
+
+            // Detecta si es móvil para abrir la App directamente
+            const isMobile = /Android|iPhone|iPad/i.test(navigator.userAgent);
+            const base = isMobile ? "whatsapp://send?text=" : "https://web.whatsapp.com/send?text=";
+
+            window.open(base + mensaje, "_blank");
+        }
+    </script>
+</body>
+
+</html>
